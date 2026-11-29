@@ -1,5 +1,24 @@
 import { defineConfig } from 'vitepress'
 
+// VitePress 1.6 会在进入某个分组内的页面时把该分组自动展开，
+// 这里去掉该行为：分组保持收起，只有手动点标题才展开
+function noAutoExpandSidebarGroup() {
+  const TARGET = 'theme-default/composables/sidebar.js'
+  const AUTO_EXPAND = '(isActiveLink.value || hasActiveLink.value) && (collapsed.value = false);'
+  return {
+    name: 'wiki-no-auto-expand-sidebar-group',
+    enforce: 'pre' as const,
+    transform(code: string, id: string) {
+      if (!id.includes(TARGET)) return
+      if (!code.includes(AUTO_EXPAND)) {
+        console.warn('[wiki] 侧边栏自动展开补丁未命中：vitepress 内部实现可能已变，检查该文件里的自动展开语句')
+        return
+      }
+      return code.replace(AUTO_EXPAND, '/* 已移除：不再随当前页面自动展开 */;')
+    },
+  }
+}
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: '淇淇的wiki - 个人技术与实战知识库',
@@ -21,6 +40,10 @@ export default defineConfig({
   // 让文档里直接写的裸网址（如 https://...）自动变成可点击链接
   markdown: {
     linkify: true,
+  },
+
+  vite: {
+    plugins: [noAutoExpandSidebarGroup()],
   },
 
   themeConfig: {
@@ -112,7 +135,9 @@ export default defineConfig({
           { text: '文本编辑器', link: '/software/text-editor' },
           { text: '解压软件', link: '/software/archive' },
           { text: '鼠标驱动', link: '/software/mouse-driver' },
+          { text: '输入法', link: '/software/ime' },
           { text: '终端软件', link: '/software/terminal' },
+          { text: '远程工具', link: '/software/remote' },
           { text: '代理软件', link: '/software/proxy' },
           { text: 'U盘工具', link: '/software/usb-tool' },
           { text: '音频软件', link: '/software/audio' },

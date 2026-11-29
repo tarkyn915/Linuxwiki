@@ -19,3 +19,7 @@ https://github.com/miskin-lee/EdgeTerm
 ## Termius
 
 https://termius.com/
+
+## Otty
+
+https://otty.sh/
