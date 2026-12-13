@@ -1,4 +1,4 @@
-# Linux配置
+# Linux Setup
 
 ---
 

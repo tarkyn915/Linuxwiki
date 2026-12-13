@@ -29,7 +29,7 @@ export default defineConfig({
   sitemap: {
     hostname: 'https://wiki.tjq.one',
     transformItems: (items) => items.filter(
-      (item) => !/^\/?(?:void(?:\/|\.html|$)|404(?:\.html)?$)/.test(item.url),
+      (item) => !/^\/?404(?:\.html)?$/.test(item.url),
     ),
   },
 
@@ -56,7 +56,7 @@ export default defineConfig({
 
     sidebar: [
       {
-        text: '安装指南',
+        text: 'Installation',
         collapsed: true,
         items: [
           { text: '章节概览', link: '/installation/' },
@@ -67,7 +67,7 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Linux配置',
+        text: 'Linux Setup',
         collapsed: true,
         items: [
           { text: '章节概览', link: '/system-config/' },
@@ -84,16 +84,30 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Windows配置',
+        text: 'Linux Desktop',
         collapsed: true,
         items: [
-          { text: '章节概览', link: '/windows/' },
-          { text: '系统优化', link: '/windows/optimize' },
-          { text: 'AD 域搭建', link: '/windows/ad-domain' },
+          { text: '章节概览', link: '/desktop/' },
+          {
+            text: '桌面环境',
+            collapsed: true,
+            items: [
+              { text: 'KDE 桌面', link: '/desktop/kde' },
+              { text: 'GNOME', link: '/desktop/gnome' },
+            ],
+          },
+          {
+            text: '常用配置',
+            collapsed: true,
+            items: [
+              { text: 'Fcitx5 输入法', link: '/desktop/fcitx5' },
+              { text: '终端', link: '/desktop/terminal' },
+            ],
+          },
         ],
       },
       {
-        text: '应用部署',
+        text: 'Deployment',
         collapsed: true,
         items: [
           { text: '章节概览', link: '/deploy/' },
@@ -127,27 +141,6 @@ export default defineConfig({
         ],
       },
       {
-        text: '软件安装',
-        collapsed: true,
-        items: [
-          { text: '章节概览', link: '/software/' },
-          { text: '浏览器', link: '/software/browser' },
-          { text: '文本编辑器', link: '/software/text-editor' },
-          { text: '解压软件', link: '/software/archive' },
-          { text: '鼠标驱动', link: '/software/mouse-driver' },
-          { text: '输入法', link: '/software/ime' },
-          { text: '终端软件', link: '/software/terminal' },
-          { text: '远程工具', link: '/software/remote' },
-          { text: '代理软件', link: '/software/proxy' },
-          { text: 'U盘工具', link: '/software/usb-tool' },
-          { text: '音频软件', link: '/software/audio' },
-          { text: '影音软件', link: '/software/media' },
-          { text: '视频编辑工具', link: '/software/video-edit' },
-          { text: 'Adobe', link: '/software/adobe' },
-          { text: '聊天通讯', link: '/software/chat' },
-        ],
-      },
-      {
         text: 'AI',
         collapsed: true,
         items: [
@@ -164,7 +157,7 @@ export default defineConfig({
         ],
       },
       {
-        text: '其他',
+        text: 'Other',
         collapsed: true,
         items: [
           { text: '章节概览', link: '/other/' },
@@ -173,13 +166,6 @@ export default defineConfig({
           { text: '监控测试 IP', link: '/other/monitor-ip' },
           { text: 'Server酱推送', link: '/other/serverchan' },
           { text: 'Firefox 配置', link: '/other/firefox' },
-        ],
-      },
-      {
-        text: '神秘空洞',
-        collapsed: true,
-        items: [
-          { text: '神秘目录', link: '/void/' },
         ],
       },
     ],
